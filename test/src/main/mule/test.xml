@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="8c2e88d5-6eae-420c-a43c-f9d13b26f7c4" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<flow name="testFlow" doc:id="68b5cd3d-7b61-4a52-9d4e-805bf969b03d" >
+		<http:listener doc:name="Listener" doc:id="e0344bcc-b081-42d5-8fe8-7a33116a2e90" config-ref="HTTP_Listener_config" path="/test1"/>
+		<set-payload value='#["Github Demo"]' doc:name="Set Payload" doc:id="d48ebade-a713-44a9-a429-6f368bce07e3" />
+	</flow>
+</mule>
